@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mera Interactive Portfolio</title>
+    
+    <style>
+        /* 1. CSS Variables (Default: Dark Theme) */
+        :root {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --bg-nav: rgba(15, 23, 42, 0.95);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --accent: #38bdf8;
+        }
+
+        /* 2. Light Theme Overrides */
+        body.light-mode {
+            --bg-main: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-nav: rgba(255, 255, 255, 0.95);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #cbd5e1;
+            --accent: #0284c7;
+        }
+
+        /* Global Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s; /* Smooth theme transition */
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navbar Layout */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: var(--bg-nav);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Theme Toggle Button */
+        .theme-btn {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Hamburger Icon (Hidden by default on Desktop) */
+        .hamburger {
+            display: none;
+            font-size: 26px;
+            cursor: pointer;
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 20px 50px;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 15px 0 30px;
+            font-size: 18px;
+        }
+
+        .btn {
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        /* Cards Layout */
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: var(--accent);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* Mobile View Styles (Media Query) */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block; /* Show hamburger on mobile */
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                right: -100%; /* Hide menu off-screen */
+                flex-direction: column;
+                background-color: var(--bg-card);
+                width: 200px;
+                padding: 25px;
+                border-radius: 12px;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+                border: 1px solid var(--border-color);
+                transition: 0.4s ease-in-out;
+            }
+
+            /* JavaScript se yeh class add hogi mobile par popup karne ke liye */
+            .nav-links.active {
+                right: 8%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">&lt;Portfolio /&gt;</div>
+        
+        <div class="nav-right">
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+            </ul>
+
+            <!-- Dark/Light Mode Button -->
+            <button class="theme-btn" id="theme-toggle">☀️ Light Mode</button>
+
+            <!-- Hamburger Icon -->
+            <div class="hamburger" id="hamburger">☰</div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Namaste, Main Hoon <span>Web Developer</span></h1>
+        <p>JavaScript ka use karke maine is page par Light/Dark Mode aur Mobile Navigation add kiya hai.</p>
+        <a href="#projects" class="btn">Explore Projects</a>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">My Skills</h2>
+        <div class="grid">
+            <div class="card"><h3>HTML5 & CSS3</h3></div>
+            <div class="card"><h3>JavaScript DOM</h3></div>
+            <div class="card"><h3>Responsive Web Design</h3></div>
+        </div>
+    </section>
+
+    <!-- JavaScript Code Yahan Se Shuru Hoga -->
+    <script>
+        // 1. Mobile Menu (Hamburger) Logic
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+
+        // Jab Hamburger icon par click ho
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active'); // 'active' class add/remove karega
+        });
+
+
+        // 2. Dark / Light Mode Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+
+        // Jab Theme button par click ho
+        themeToggleBtn.addEventListener('click', () => {
+            // body par 'light-mode' class add/remove karein
+            document.body.classList.toggle('light-mode');
+
+            // Button ka text aur icon update karein
+            if (document.body.classList.contains('light-mode')) {
+                themeToggleBtn.textContent = '🌙 Dark Mode';
+            } else {
+                themeToggleBtn.textContent = '☀️ Light Mode';
+            }
+        });
+    </script>
+
+</body>
+</html>
